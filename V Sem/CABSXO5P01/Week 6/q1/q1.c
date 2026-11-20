@@ -4,7 +4,6 @@
 
 int main(void){
     int x, i;
-	//21456
     printf("Enter number of elements in array: ");
     scanf("%d", &x);
 
@@ -31,3 +30,4 @@ int main(void){
     printf("Serial sum: %d, Parallel sum: %d\n", serial_sum, parallel_sum);
 
 }
+

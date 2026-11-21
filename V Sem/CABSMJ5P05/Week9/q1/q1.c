@@ -26,11 +26,15 @@ void translate_address(uint32_t logical_address, uint32_t page_size){
 
 
 int main(void){
+	int i;
 	uint32_t page_size = 4096;
 	uint32_t addresses[] = {0x0005F123, 0x00000FFF, 0x00001000, 0xABCD1234};
 	int num_addresses = sizeof(addresses)/sizeof(addresses[0]);
 	
 	printf("Page size: %u\n", page_size);
+	for(i = 0; i < num_addresses; i++){
+		translate_address(addresses[i], page_size);
+	}
 	
 	return 0;
 }

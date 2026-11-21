@@ -4,29 +4,16 @@ int safeseq(int avail, int max[], int alloc[], int need[], int x);
 int req(int p_id, int req_amt, int avail, int max[], int alloc[], int need[], int x);
 
 int main(void) {
-    // Example test setup for 3 processes and 1 resource type (total 10 instances)
-    /*int avail = 3;
-    int x = 3;
-    int max[]   = {7, 5, 9};
-    int alloc[] = {0, 1, 2};
-    int need[]  = {7, 4, 7};
-
-    // Test a request: Process 1 requests 1 instance
-    int result = req(1, 1, avail, max, alloc, need, x);*/
 
     int avail = 5;
     int x = 3;
     
-    // Max demand for P0, P1, P2
     int max[]   = {7, 5, 6};
     
-    // Currently allocated resources (Sum = 0 + 2 + 3 = 5. Total used + avail = 5 + 5 = 10)
     int alloc[] = {0, 2, 3};
     
-    // Remaining need (max - alloc) -> {7, 3, 3}
     int need[]  = {7, 3, 3};
 
-    // Test a safe request: Process 1 requests 1 instance
     int result = req(1, 1, avail, max, alloc, need, x);
     
     if (result == 1) {
@@ -48,7 +35,6 @@ int safeseq(int avail, int max[], int alloc[], int need[], int x) {
     }
 
     int progress;
-    // Standard safety algorithm loop: keep making passes until no progress can be made
     do {
         progress = 0;
         for(i = 0; i < x; i++){
@@ -63,34 +49,27 @@ int safeseq(int avail, int max[], int alloc[], int need[], int x) {
     } while(progress && comp < x);
 
     if(comp == x){
-        return 1; // Safe
+        return 1;
     }
-    return 0; // Unsafe
+    return 0;
 }
 
 int req(int p_id, int req_amt, int avail, int max[], int alloc[], int need[], int x) {
-    // 1. Check if request exceeds declared need
     if(req_amt > need[p_id]){
         return 0; 
     }
-    // 2. Check if request exceeds currently available resources
     else if(req_amt > avail){
         return 2; 
     }
 
-    // 3. Tentatively allocate resources
     avail = avail - req_amt;
     alloc[p_id] = alloc[p_id] + req_amt;
     need[p_id] = need[p_id] - req_amt;
 
-    // 4. Run safety check
     if(safeseq(avail, max, alloc, need, x) == 1){
-        return 1; // Safe state, keep changes
+        return 1;
     }
+
     
-    // 5. If unsafe, you would normally rollback changes here 
-    // (Note: since avail, alloc, and need are passed by value in this function signature, 
-    // they don't permanently affect main unless passed as pointers, but this matches your structure).
-    
-    return 0; // Unsafe state
+    return 0;
 }

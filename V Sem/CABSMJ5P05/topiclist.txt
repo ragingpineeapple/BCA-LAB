@@ -1,0 +1,19 @@
+W1Q3) Context Switch Overhead: Given total processes and context switch time, calculate total overhead.
+
+X 1. W5Q2) Gantt Chart Representation: Display a textual Gantt chart timeline for 3 processes.
+
+X. 2. W5Q3) SJN Scheduling (C): Implement SJN (non-preemptive). 
+
+X. 3. W8Q1) Deadlock Detection: Check for circular wait using simple arrays.
+
+X. 4. W8Q2) Banker’s Algorithm: Implement Banker’s Algorithm for deadlock avoidance.
+
+5. W9Q1) Paging Simulation: Find page number & oﬀset for given logical addresses.
+
+X. 8. W9Q2) First-Fit Allocation: Allocate memory blocks using First-Fit.
+
+6. W10) file handling operations
+
+X. 7. W11Q2) SSTF Scheduling
+
+X. 9. W13Q1) Page Replacement (FIFO & LRU)
